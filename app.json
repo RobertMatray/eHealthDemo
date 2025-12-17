@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "eHealthDemo",
-    "slug": "eHealthDemo",
+    "slug": "ehealthdemo",
+    "owner": "robertmatray",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,9 +14,17 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.robertmatray.ehealthdemo2024",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "This app needs access to read your sleep data from Apple Health.",
+        "NSHealthUpdateUsageDescription": "This app needs access to update your health data.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.robertmatray.ehealthdemo",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -25,6 +34,25 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "fdfe11b2-aa55-4431-88e0-8b057e35bbd2"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/fdfe11b2-aa55-4431-88e0-8b057e35bbd2"
+    },
+    "plugins": [
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "healthSharePermission": "Allow $(PRODUCT_NAME) to read your sleep data"
+        }
+      ]
+    ]
   }
 }
