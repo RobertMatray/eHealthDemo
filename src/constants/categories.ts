@@ -1,0 +1,177 @@
+import { HealthCategory } from '../types';
+
+export const HEALTH_CATEGORIES: HealthCategory[] = [
+  {
+    id: 'sleep',
+    name: 'Sleep',
+    icon: '😴',
+    color: '#5E5CE6',
+    unit: 'hours',
+    type: 'category',
+    identifier: 'HKCategoryTypeIdentifierSleepAnalysis',
+    description: 'Track your sleep patterns',
+  },
+  {
+    id: 'steps',
+    name: 'Steps',
+    icon: '👟',
+    color: '#FF9500',
+    unit: 'steps',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierStepCount',
+    description: 'Daily step count',
+  },
+  {
+    id: 'heartRate',
+    name: 'Heart Rate',
+    icon: '❤️',
+    color: '#FF2D55',
+    unit: 'BPM',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierHeartRate',
+    description: 'Heart rate measurements',
+  },
+  {
+    id: 'activeEnergy',
+    name: 'Active Energy',
+    icon: '🔥',
+    color: '#FF3B30',
+    unit: 'kcal',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierActiveEnergyBurned',
+    description: 'Calories burned during activity',
+  },
+  {
+    id: 'distance',
+    name: 'Walking + Running',
+    icon: '🏃',
+    color: '#30D158',
+    unit: 'km',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierDistanceWalkingRunning',
+    description: 'Distance walked and run',
+  },
+  {
+    id: 'restingHeartRate',
+    name: 'Resting Heart Rate',
+    icon: '💓',
+    color: '#FF2D55',
+    unit: 'BPM',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierRestingHeartRate',
+    description: 'Heart rate while resting',
+  },
+  {
+    id: 'oxygenSaturation',
+    name: 'Blood Oxygen',
+    icon: '🫁',
+    color: '#0A84FF',
+    unit: '%',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierOxygenSaturation',
+    description: 'Blood oxygen saturation',
+  },
+  {
+    id: 'hrv',
+    name: 'Heart Rate Variability',
+    icon: '📈',
+    color: '#FF2D55',
+    unit: 'ms',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierHeartRateVariabilitySDNN',
+    description: 'Variability between heartbeats',
+  },
+  {
+    id: 'respiratoryRate',
+    name: 'Respiratory Rate',
+    icon: '🌬️',
+    color: '#5AC8FA',
+    unit: 'br/min',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierRespiratoryRate',
+    description: 'Breaths per minute',
+  },
+  {
+    id: 'flights',
+    name: 'Flights Climbed',
+    icon: '🪜',
+    color: '#FF9500',
+    unit: 'floors',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierFlightsClimbed',
+    description: 'Floors climbed',
+  },
+  {
+    id: 'exerciseTime',
+    name: 'Exercise Time',
+    icon: '⏱️',
+    color: '#30D158',
+    unit: 'min',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierAppleExerciseTime',
+    description: 'Time spent exercising',
+  },
+  {
+    id: 'standTime',
+    name: 'Stand Time',
+    icon: '🧍',
+    color: '#5AC8FA',
+    unit: 'min',
+    type: 'quantity',
+    identifier: 'HKQuantityTypeIdentifierAppleStandTime',
+    description: 'Time spent standing',
+  },
+];
+
+// Unit mapping for HealthKit
+export const UNIT_MAP: Record<string, string> = {
+  HKQuantityTypeIdentifierStepCount: 'count',
+  HKQuantityTypeIdentifierHeartRate: 'count/min',
+  HKQuantityTypeIdentifierActiveEnergyBurned: 'kcal',
+  HKQuantityTypeIdentifierDistanceWalkingRunning: 'm',
+  HKQuantityTypeIdentifierRestingHeartRate: 'count/min',
+  HKQuantityTypeIdentifierOxygenSaturation: '%',
+  HKQuantityTypeIdentifierHeartRateVariabilitySDNN: 'ms',
+  HKQuantityTypeIdentifierRespiratoryRate: 'count/min',
+  HKQuantityTypeIdentifierFlightsClimbed: 'count',
+  HKQuantityTypeIdentifierAppleExerciseTime: 'min',
+  HKQuantityTypeIdentifierAppleStandTime: 'min',
+};
+
+// Get category name translation key
+export const getCategoryNameKey = (categoryId: string): string => {
+  const keyMap: Record<string, string> = {
+    sleep: 'sleep',
+    steps: 'steps',
+    heartRate: 'heartRate',
+    activeEnergy: 'activeEnergy',
+    distance: 'distance',
+    restingHeartRate: 'restingHeartRate',
+    oxygenSaturation: 'bloodOxygen',
+    hrv: 'hrv',
+    respiratoryRate: 'respiratoryRate',
+    flights: 'flightsClimbed',
+    exerciseTime: 'exerciseTime',
+    standTime: 'standTime',
+  };
+  return keyMap[categoryId] || categoryId;
+};
+
+// Get category description translation key
+export const getCategoryDescKey = (categoryId: string): string => {
+  const keyMap: Record<string, string> = {
+    sleep: 'sleepDesc',
+    steps: 'stepsDesc',
+    heartRate: 'heartRateDesc',
+    activeEnergy: 'activeEnergyDesc',
+    distance: 'distanceDesc',
+    restingHeartRate: 'restingHeartRateDesc',
+    oxygenSaturation: 'bloodOxygenDesc',
+    hrv: 'hrvDesc',
+    respiratoryRate: 'respiratoryRateDesc',
+    flights: 'flightsClimbedDesc',
+    exerciseTime: 'exerciseTimeDesc',
+    standTime: 'standTimeDesc',
+  };
+  return keyMap[categoryId] || `${categoryId}Desc`;
+};
